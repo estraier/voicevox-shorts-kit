@@ -24,14 +24,19 @@ def mux(tmp,files,frames,pcm,music,out,volume):
         with wave.open(str(music),'rb') as track:
             span=track.getnframes()/track.getframerate()
         if span<2: raise ValueError('音楽は2秒以上のPCM WAVを指定してください')
-        count=max(1,math.ceil((length-1)/(span-1)))
         prev='1:a'
-        for i in range(1,count+1):
-            args+=['-i',str(music)]
-            if i>1:
-                graph.append(f'[{prev}][{i}:a]acrossfade=d=1:c1=qsin:c2=qsin[b{i}]')
-                prev=f'b{i}'
-        graph.append(f'[{prev}]apad,atrim=duration={length},volume={volume},afade=t=out:st={max(0,length-1.4)}:d=1.4[m]')
+        if music == ROOT/'assets/music.wav':
+            # This arrangement is cut on the beat for seamless repetition.
+            count=1
+            args+=['-stream_loop','-1','-i',str(music)]
+        else:
+            count=max(1,math.ceil((length-1)/(span-1)))
+            for i in range(1,count+1):
+                args+=['-i',str(music)]
+                if i>1:
+                    graph.append(f'[{prev}][{i}:a]acrossfade=d=1:c1=qsin:c2=qsin[b{i}]')
+                    prev=f'b{i}'
+        graph.append(f'[{prev}]apad,atrim=duration={length},afade=t=in:st=0:d=0.025,volume={volume},afade=t=out:st={max(0,length-1.4)}:d=1.4[m]')
     else: count=0
     audio='m'
     if pcm:
@@ -156,7 +161,7 @@ def main():
     base='short-music' if a.music_only else 'short-voice'
     target=out/(base+'.mp4')
     print(f'{duration:.2f}秒', '注意 180秒超。短縮してください。' if duration>180 else '',flush=True)
-    with tempfile.TemporaryDirectory(dir=out) as tmp: mux(Path(tmp),files,frames,pcm,music,target,0.92 if a.music_only else require_number(cfg['music_volume'],0,1,'music_volume'))
+    with tempfile.TemporaryDirectory(dir=out) as tmp: mux(Path(tmp),files,frames,pcm,music,target,0.46 if a.music_only else require_number(cfg.get('music_volume',0.07),0,1,'music_volume'))
     w.report(out,times,duration,base+'-timing.csv')
     if captions:
         (out/'short-voice.srt').write_text(render_srt(make_cues(captions,cfg,fmt='srt')),encoding='utf8')
