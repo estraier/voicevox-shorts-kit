@@ -1,0 +1,105 @@
+{
+  "voicevox_url": "http://127.0.0.1:50021",
+  "speakers": {
+    "四国めたん": 2,
+    "ずんだもん": 3
+  },
+  "voice_defaults": {
+    "speedScale": 1.08,
+    "intonationScale": 1.13,
+    "pitchScale": 0.0,
+    "volumeScale": 1.0,
+    "pauseLengthScale": 0.86,
+    "prePhonemeLength": 0.045,
+    "postPhonemeLength": 0.045
+  },
+  "speaker_params": {
+    "四国めたん": {
+      "speedScale": 1.07,
+      "intonationScale": 1.12
+    },
+    "ずんだもん": {
+      "speedScale": 1.12,
+      "intonationScale": 1.17
+    }
+  },
+  "emotions": {
+    "通常": {
+      "delta": {},
+      "gap_before": 0.12
+    },
+    "解説": {
+      "delta": {
+        "speedScale": -0.025,
+        "intonationScale": 0.03
+      },
+      "gap_before": 0.18
+    },
+    "穏やか": {
+      "delta": {
+        "speedScale": -0.04,
+        "intonationScale": -0.03,
+        "pitchScale": -0.01
+      },
+      "gap_before": 0.14
+    },
+    "疑問": {
+      "delta": {
+        "speedScale": -0.03,
+        "intonationScale": 0.07,
+        "pitchScale": 0.01
+      },
+      "gap_before": 0.12
+    },
+    "驚き": {
+      "delta": {
+        "speedScale": 0.025,
+        "intonationScale": 0.15,
+        "pitchScale": 0.025
+      },
+      "gap_before": 0.025
+    },
+    "納得": {
+      "delta": {
+        "intonationScale": 0.05,
+        "pitchScale": 0.008
+      },
+      "gap_before": 0.07
+    },
+    "困惑": {
+      "delta": {
+        "speedScale": -0.08,
+        "intonationScale": 0.03,
+        "pitchScale": -0.012
+      },
+      "gap_before": 0.25
+    },
+    "相槌": {
+      "delta": {
+        "speedScale": 0.04,
+        "intonationScale": 0.04
+      },
+      "gap_before": 0.015,
+      "reaction_tail_scale": 0.94
+    },
+    "締め": {
+      "delta": {
+        "speedScale": -0.02,
+        "intonationScale": 0.02
+      },
+      "gap_before": 0.28
+    }
+  },
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "pronunciation": {},
+  "scene_lead_seconds": 0.4,
+  "sentence_pause_seconds": 0.32,
+  "speaker_change_pause_seconds": 0.6,
+  "subtitles": {
+    "show_speaker_srt": true
+  },
+  "title_seconds": 2.5,
+  "music_volume": 0.14
+}
